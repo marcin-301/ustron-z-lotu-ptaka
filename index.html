@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071820">
+<meta name="author" content="Marcin Bagieński">
+<meta name="description" content="Ustroń z lotu ptaka. Fotograficzna opowieść o dolinie Wisły, Równicy, Czantorii i beskidzkich krajobrazach widzianych z drona.">
+<title>Ustroń z lotu ptaka | Marcin Bagieński</title>
+
+<!-- Repozytorium proponowane: ustron-z-lotu-ptaka. Jeśli wybierzesz inną nazwę, zmień poniższe adresy. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Ustroń z lotu ptaka">
+<meta property="og:title" content="Ustroń z lotu ptaka | Beskid Śląski z drona">
+<meta property="og:description" content="Dwadzieścia kadrów Ustronia i okolic. Dolina Wisły, Równica, Czantoria, osiedla, lasy i dalekie panoramy.">
+<meta property="og:url" content="https://marcin-301.github.io/ustron-z-lotu-ptaka/">
+<meta property="og:image" content="https://marcin-301.github.io/ustron-z-lotu-ptaka/assets/images/15-zachod-swiatlo-nad-ustroniem.webp">
+<meta property="og:image:alt" content="Panorama Ustronia i Beskidu Śląskiego sfotografowana z drona">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ustroń z lotu ptaka | Marcin Bagieński">
+<meta name="twitter:description" content="Fotograficzna podróż nad Ustroniem, doliną Wisły i Beskidem Śląskim.">
+<meta name="twitter:image" content="https://marcin-301.github.io/ustron-z-lotu-ptaka/assets/images/15-zachod-swiatlo-nad-ustroniem.webp">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<style>
+:root {
+  --bg: #071820;
+  --bg-deep: #041117;
+  --panel: #102630;
+  --panel-2: #142f3a;
+  --line: rgba(136, 208, 211, .22);
+  --text: #edf5f2;
+  --muted: #a7bdc1;
+  --cyan: #76d9d4;
+  --cyan-bright: #a3f4ed;
+  --coral: #ff9a79;
+  --coral-soft: #ffc0a6;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --max: 1320px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans);
+  line-height: 1.7; overflow-x: hidden;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .13;
+  background-image: linear-gradient(rgba(139,218,216,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(139,218,216,.10) 1px, transparent 1px);
+  background-size: 58px 58px;
+}
+a { color: inherit; }
+button { font: inherit; }
+.skip-link { position:absolute; left:-9999px; top:0; z-index:999; background:var(--cyan); color:#06171c; padding:12px 18px; }
+.skip-link:focus { left:12px; top:12px; }
+
+/* TOP BAR */
+.site-header {
+  position: sticky; top: 0; z-index: 100; display:flex; justify-content:space-between; align-items:center;
+  gap:24px; padding: 12px clamp(18px, 5vw, 76px); min-height:76px;
+  background: rgba(5, 19, 26, .94); backdrop-filter: blur(16px); border-bottom:1px solid var(--line);
+}
+.brand { display:flex; align-items:center; gap:13px; text-decoration:none; min-width: 230px; }
+.brand-mark {
+  width:47px; height:47px; flex:none; display:grid; place-items:center; border:1px solid var(--cyan);
+  border-radius:50%; color:var(--cyan-bright); font-family:var(--serif); font-size:26px;
+  box-shadow:0 0 18px rgba(118,217,212,.18), inset 0 0 14px rgba(118,217,212,.08);
+}
+.brand-copy strong { display:block; font-size:13px; letter-spacing:2.4px; line-height:1.35; }
+.brand-copy small { display:block; margin-top:3px; color:var(--muted); font-size:9px; letter-spacing:3px; }
+.nav { display:flex; align-items:center; justify-content:flex-end; gap:clamp(12px,2.4vw,34px); flex-wrap:wrap; }
+.nav a { color:#d5e0df; text-decoration:none; font-size:12px; font-weight:650; transition:color .2s, text-shadow .2s; }
+.nav a:hover, .nav a:focus-visible { color:var(--cyan-bright); text-shadow:0 0 14px rgba(118,217,212,.65); }
+
+/* HERO */
+.hero {
+  min-height:min(770px, 82vh); display:flex; align-items:flex-end; position:relative; isolation:isolate; overflow:hidden;
+  padding: clamp(70px, 10vw, 140px) clamp(22px, 7vw, 100px) 76px;
+  background: linear-gradient(90deg, rgba(3,14,20,.88) 0%, rgba(3,14,20,.52) 48%, rgba(3,14,20,.12) 100%),
+              linear-gradient(0deg, rgba(3,14,20,.65), transparent 58%),
+              url('assets/images/15-zachod-swiatlo-nad-ustroniem.webp') center 48% / cover no-repeat;
+  border-bottom:1px solid var(--line);
+}
+.hero::after { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(115deg, transparent 35%, rgba(118,217,212,.07), transparent 70%); animation:heroGlow 9s ease-in-out infinite alternate; }
+.hero-content { max-width:860px; animation:enter .9s ease both; }
+.eyebrow { color:var(--cyan-bright); font-size:11px; font-weight:800; letter-spacing:4px; text-transform:uppercase; text-shadow:0 0 16px rgba(118,217,212,.55); }
+.hero h1 { margin:18px 0 18px; font-family:var(--serif); font-size:clamp(52px, 8.5vw, 112px); font-weight:500; line-height:.98; letter-spacing:-3px; text-shadow:0 7px 32px rgba(0,0,0,.42); }
+.hero h1 span { display:block; color:var(--cyan-bright); font-style:italic; text-shadow:0 0 22px rgba(118,217,212,.4), 0 5px 25px rgba(0,0,0,.4); }
+.hero p { max-width:650px; margin:0 0 30px; color:#e0e9e7; font-size:clamp(16px,1.8vw,20px); line-height:1.8; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:48px; padding:12px 22px; border:1px solid var(--cyan); border-radius:3px; background:var(--cyan); color:#071b21; text-decoration:none; font-size:12px; font-weight:850; letter-spacing:1px; text-transform:uppercase; box-shadow:0 0 22px rgba(118,217,212,.18); transition:transform .2s, box-shadow .2s, background .2s; }
+.btn:hover { transform:translateY(-3px); box-shadow:0 0 30px rgba(118,217,212,.42); background:var(--cyan-bright); }
+.btn-outline { background:rgba(4,17,23,.32); color:var(--text); border-color:rgba(237,245,242,.5); box-shadow:none; }
+.btn-outline:hover { background:rgba(118,217,212,.12); color:var(--cyan-bright); }
+
+/* STATUS STRIP */
+.info-strip { padding:17px clamp(18px,6vw,84px); background:#0b2029; border-bottom:1px solid var(--line); }
+.info-strip-inner { max-width:var(--max); margin:auto; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+.strip-item { display:flex; align-items:center; gap:10px; color:#e1ece9; font-size:12px; font-weight:700; letter-spacing:.5px; }
+.strip-icon { width:32px; height:32px; border:1px solid rgba(118,217,212,.6); border-radius:3px; color:var(--cyan); display:grid; place-items:center; font-size:15px; }
+
+/* SECTION SYSTEM */
+.section { max-width:var(--max); margin:0 auto; padding: clamp(68px,8vw,112px) clamp(22px,5vw,65px); }
+.section-label { color:var(--coral); font-size:10px; font-weight:850; letter-spacing:3.3px; text-transform:uppercase; margin-bottom:13px; }
+.section h2 { margin:0 0 24px; font-family:var(--serif); font-size:clamp(36px,5vw,60px); font-weight:500; line-height:1.12; letter-spacing:-1.2px; }
+.section h2 em { color:var(--cyan-bright); text-shadow:0 0 18px rgba(118,217,212,.24); }
+.lead { max-width:880px; color:var(--muted); font-size:17px; line-height:1.95; }
+.split-intro { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(30px,7vw,100px); align-items:end; }
+.split-intro .side-note { padding:5px 0 3px 25px; border-left:2px solid var(--coral); color:#c3d2d2; font-family:var(--serif); font-size:clamp(18px,2vw,24px); line-height:1.55; }
+
+/* FEATURE CARDS */
+.feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:42px; }
+.feature-card { min-height:195px; padding:25px; background:linear-gradient(145deg, rgba(20,47,58,.92), rgba(11,31,40,.96)); border:1px solid var(--line); position:relative; overflow:hidden; transition:transform .25s,border-color .25s,box-shadow .25s; }
+.feature-card::after { content:''; position:absolute; width:130px; height:130px; right:-60px; bottom:-70px; border-radius:50%; background:rgba(118,217,212,.10); filter:blur(16px); }
+.feature-card:hover { transform:translateY(-5px); border-color:rgba(118,217,212,.65); box-shadow:0 15px 40px rgba(0,0,0,.2); }
+.feature-number { display:block; color:var(--coral); font-size:10px; font-weight:850; letter-spacing:2px; margin-bottom:18px; }
+.history-compact { margin-top:28px; padding:24px; background:rgba(118,217,212,.055); border:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.history-compact article { border-left:2px solid var(--coral); padding-left:15px; }
+.history-compact strong { display:block; color:var(--cyan-bright); font-family:var(--serif); font-size:23px; font-weight:500; margin-bottom:5px; }
+.history-compact span { color:var(--muted); font-size:12px; line-height:1.75; display:block; }
+.feature-card h3 { margin:0 0 9px; font-family:var(--serif); font-size:25px; font-weight:500; }
+.feature-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.8; }
+
+/* SPOTLIGHT */
+.spotlight { max-width:none; padding:0; background:#0b2029; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.spotlight-inner { max-width:1440px; margin:auto; display:grid; grid-template-columns:1.05fr .95fr; align-items:stretch; }
+.spotlight-photo { min-height:460px; position:relative; overflow:hidden; }
+.spotlight-photo img { width:100%; height:100%; min-height:460px; display:block; object-fit:cover; }
+.spotlight-copy { align-self:center; padding:clamp(32px,5vw,76px); }
+.spotlight-copy h2 { margin:0 0 20px; font-family:var(--serif); font-size:clamp(34px,4.4vw,56px); font-weight:500; line-height:1.12; }
+.spotlight-copy h2 span { color:var(--coral); }
+.spotlight-copy p { color:var(--muted); line-height:1.9; }
+.note { margin-top:20px; padding:15px 18px; border-left:2px solid var(--coral); background:rgba(255,154,121,.07); color:#d5e0dd; font-size:13px; line-height:1.8; }
+
+/* RIVER AND MOUNTAINS */
+.landscape-band { max-width:none; background:linear-gradient(140deg,#102b34,#071820); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.landscape-inner { max-width:var(--max); margin:auto; padding:clamp(68px,8vw,105px) clamp(22px,5vw,65px); }
+.landscape-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:36px; }
+.landscape-tile { position:relative; min-height:330px; overflow:hidden; border:1px solid var(--line); background:var(--panel); }
+.landscape-tile img { width:100%; height:100%; min-height:330px; display:block; object-fit:cover; transition:transform .6s; }
+.landscape-tile:hover img { transform:scale(1.035); }
+.tile-overlay { position:absolute; inset:auto 0 0; padding:28px; background:linear-gradient(0deg,rgba(3,14,20,.93),transparent); }
+.tile-overlay small { display:block; color:var(--cyan-bright); letter-spacing:2px; font-size:10px; font-weight:800; text-transform:uppercase; }
+.tile-overlay h3 { margin:7px 0 0; font-family:var(--serif); font-size:29px; font-weight:500; }
+
+/* GALLERY */
+.gallery-section { max-width:none; background:#081a22; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.gallery-inner { max-width:1440px; margin:auto; padding:clamp(68px,8vw,105px) clamp(18px,4vw,55px); }
+.gallery-head { display:flex; justify-content:space-between; align-items:end; gap:25px; flex-wrap:wrap; margin-bottom:28px; }
+.gallery-head .lead { max-width:650px; }
+.filters { display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 28px; }
+.filter-btn { border:1px solid var(--line); background:transparent; color:#c7d7d6; padding:9px 14px; cursor:pointer; font-size:11px; font-weight:800; letter-spacing:.7px; transition:.2s; }
+.filter-btn:hover,.filter-btn.active { color:#06191e; background:var(--cyan); border-color:var(--cyan); box-shadow:0 0 18px rgba(118,217,212,.2); }
+.gallery-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
+.gallery-card { border:1px solid var(--line); background:var(--panel); min-width:0; overflow:hidden; cursor:pointer; text-align:left; padding:0; color:inherit; transition:transform .25s,border-color .25s,box-shadow .25s; }
+.gallery-card:hover { transform:translateY(-4px); border-color:rgba(118,217,212,.72); box-shadow:0 13px 30px rgba(0,0,0,.27); }
+.gallery-card img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:#17323a; }
+.gallery-card-copy { display:block; padding:15px 16px 17px; }
+.gallery-card-copy small { display:block; margin-bottom:6px; color:var(--coral); font-size:9px; font-weight:850; letter-spacing:1.8px; text-transform:uppercase; }
+.gallery-card-copy strong { display:block; font-family:var(--serif); font-size:18px; line-height:1.25; font-weight:500; }
+.gallery-card-copy span { display:block; margin-top:7px; color:var(--muted); font-size:11px; line-height:1.65; }
+.count-line { display:flex; justify-content:space-between; gap:15px; color:var(--muted); font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-top:20px; }
+
+/* MAP */
+.map-section { max-width:none; background:#0b2029; border-bottom:1px solid var(--line); }
+.map-inner { max-width:var(--max); margin:auto; padding:clamp(68px,8vw,105px) clamp(22px,5vw,65px); }
+.map-layout { display:grid; grid-template-columns:.75fr 1.25fr; gap:36px; align-items:stretch; margin-top:32px; }
+.map-copy { padding:28px; background:var(--panel); border:1px solid var(--line); }
+.map-copy p { color:var(--muted); line-height:1.9; font-size:14px; }
+.map-frame { min-height:380px; border:1px solid var(--line); background:#142c35; }
+.map-frame iframe { width:100%; height:100%; min-height:380px; border:0; filter:saturate(.85) contrast(1.02); }
+.map-note { color:#81999d; font-size:11px; margin-top:14px; }
+
+/* FOOTER */
+.footer { background:var(--bg-deep); padding:42px 22px 30px; border-top:2px solid var(--cyan); text-align:center; }
+.footer-brand { color:var(--text); font-family:var(--serif); font-size:28px; }
+.footer-tag { color:var(--muted); font-size:10px; letter-spacing:3px; text-transform:uppercase; margin-top:5px; }
+.footer-author { margin:23px auto 8px; color:var(--cyan-bright); font-size:14px; font-weight:800; text-shadow:0 0 14px rgba(118,217,212,.4); }
+.footer small { display:block; color:#789096; font-size:11px; margin-top:8px; }
+.source-links { max-width:900px; margin:19px auto 0; color:#71888e; font-size:10px; line-height:1.8; }
+.source-links a { color:#9dc9c8; text-decoration:none; }
+.source-links a:hover { color:var(--cyan-bright); }
+
+/* LIGHTBOX */
+.lightbox { position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center; padding:28px; background:rgba(1,8,12,.94); backdrop-filter:blur(12px); }
+.lightbox.open { display:flex; }
+.lightbox-panel { width:min(1200px,100%); max-height:95vh; display:flex; flex-direction:column; align-items:center; position:relative; }
+.lightbox-image { display:block; max-width:100%; max-height:78vh; object-fit:contain; box-shadow:0 15px 65px rgba(0,0,0,.5); }
+.lightbox-caption { width:100%; text-align:center; color:var(--text); padding:17px 45px 0; font-family:var(--serif); font-size:21px; }
+.lightbox-description { max-width:850px; text-align:center; color:var(--muted); font-size:12px; margin-top:6px; }
+.lightbox-close,.lightbox-prev,.lightbox-next { position:fixed; border:1px solid rgba(255,255,255,.3); background:rgba(7,24,32,.8); color:#fff; cursor:pointer; width:45px; height:45px; display:grid; place-items:center; font-size:24px; }
+.lightbox-close { top:20px; right:22px; }
+.lightbox-prev { left:18px; top:50%; }
+.lightbox-next { right:18px; top:50%; }
+.lightbox-close:hover,.lightbox-prev:hover,.lightbox-next:hover { color:#071820; background:var(--cyan); border-color:var(--cyan); }
+
+/* REVEAL / BACK TO TOP */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.back-top { position:fixed; right:20px; bottom:20px; z-index:90; display:none; width:44px; height:44px; border:1px solid var(--cyan); background:rgba(7,24,32,.9); color:var(--cyan-bright); cursor:pointer; font-size:18px; box-shadow:0 0 18px rgba(118,217,212,.16); }
+.back-top.show { display:block; }
+
+@keyframes enter { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes heroGlow { from { opacity:.15; transform:translateX(-3%); } to { opacity:.65; transform:translateX(3%); } }
+
+@media (max-width:1000px) {
+  .gallery-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .feature-grid { grid-template-columns:repeat(2,1fr); }
+  .history-compact { grid-template-columns:1fr; }
+}
+@media (max-width:760px) {
+  .site-header { flex-direction:column; align-items:flex-start; gap:10px; padding:12px 18px; }
+  .brand { min-width:0; }
+  .nav { width:100%; justify-content:flex-start; gap:10px 18px; }
+  .nav a { font-size:11px; }
+  .hero { min-height:620px; padding:65px 22px 55px; background-position:56% center; }
+  .hero h1 { letter-spacing:-1.8px; }
+  .split-intro,.spotlight-inner,.map-layout { grid-template-columns:1fr; }
+  .split-intro .side-note { margin-top:7px; }
+  .spotlight-photo,.spotlight-photo img { min-height:300px; }
+  .landscape-grid { grid-template-columns:1fr; }
+  .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .gallery-card-copy { padding:12px; }
+  .gallery-card-copy strong { font-size:16px; }
+  .gallery-card-copy span { display:none; }
+  .map-frame,.map-frame iframe { min-height:330px; }
+  .lightbox { padding:14px; }
+  .lightbox-prev { left:7px; }
+  .lightbox-next { right:7px; }
+}
+@media (max-width:430px) {
+  .gallery-grid { grid-template-columns:1fr; }
+  .gallery-card img { aspect-ratio:16/9; }
+  .feature-grid { grid-template-columns:1fr; }
+  .info-strip-inner { display:grid; grid-template-columns:1fr 1fr; }
+  .strip-item { font-size:10px; }
+  .lightbox-caption { font-size:18px; padding-left:20px; padding-right:20px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  .reveal { opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+<header class="site-header">
+  <a class="brand" href="#start" aria-label="Ustroń z lotu ptaka — strona główna">
+    <span class="brand-mark">U</span>
+    <span class="brand-copy"><strong>USTROŃ Z LOTU PTAKA</strong><small>BESKID ŚLĄSKI · FOTOGRAFIA DRONOWA</small></span>
+  </a>
+  <nav class="nav" aria-label="Nawigacja główna">
+    <a href="#o-ustron">O Ustroniu</a>
+    <a href="#beskidy">Beskidy</a>
+    <a href="#wisla">Wisła</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#mapa">Mapa</a>
+  </nav>
+</header>
+
+<main id="tresc">
+  <section class="hero" id="start" aria-label="Panorama Ustronia z lotu ptaka">
+    <div class="hero-content">
+      <div class="eyebrow">BESKID ŚLĄSKI · USTROŃ · PERSPEKTYWA Z POWIETRZA</div>
+      <h1>Ustroń.<span>Między górami a Wisłą.</span></h1>
+      <p>Miasto, które z każdej strony opowiada inną historię. Raz prowadzi wzrok ku beskidzkim grzbietom, innym razem wzdłuż doliny rzeki, nad dachami domów i zielenią, która otula Ustroń.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#galeria">Odkryj galerię <span aria-hidden="true">↘</span></a>
+        <a class="btn btn-outline" href="#mapa">Zobacz Ustroń na mapie</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="info-strip">
+    <div class="info-strip-inner">
+      <div class="strip-item"><span class="strip-icon">⌁</span><span>Ustroń · woj. śląskie</span></div>
+      <div class="strip-item"><span class="strip-icon">⌖</span><span>Dolina rzeki Wisły</span></div>
+      <div class="strip-item"><span class="strip-icon">△</span><span>Równica i Czantoria</span></div>
+      <div class="strip-item"><span class="strip-icon">▧</span><span>20 fotografii z drona</span></div>
+    </div>
+  </div>
+
+  <section class="section reveal" id="o-ustron">
+    <div class="split-intro">
+      <div>
+        <div class="section-label">01 / MIASTO W BESKIDZKIEJ DOLINIE</div>
+        <h2>Miejsce, w którym <em>krajobraz gra pierwsze skrzypce.</em></h2>
+        <p class="lead">Ustroń leży w dolinie Wisły, wśród zalesionych grzbietów Beskidu Śląskiego. Z powietrza widać, jak miasto układa się pomiędzy górami, rzeką, osiedlami i rozległymi płatami zieleni. Każdy lot odsłania inną warstwę tej samej opowieści.</p>
+      </div>
+      <div class="side-note">„Najpierw dostrzegasz góry. Potem rzekę. A chwilę później zauważasz, jak pięknie jedno przenika się z drugim.”</div>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card"><span class="feature-number">01 / GÓRY</span><h3>Równica i Czantoria</h3><p>Równica wznosi się na 884 m n.p.m., a Wielka Czantoria na 995 m n.p.m. Ich sylwetki nadają Ustroniowi charakterystyczną panoramę.</p></article>
+      <article class="feature-card"><span class="feature-number">02 / RZEKA</span><h3>Wisła w dolinie</h3><p>Naturalna oś miasta. Jej nurt, nadrzeczne drzewa i otwarte przestrzenie są widoczne w wielu kadrach z drona.</p></article>
+      <article class="feature-card"><span class="feature-number">03 / ARCHITEKTURA</span><h3>Ustrońskie piramidy</h3><p>Charakterystyczna zabudowa dzielnicy Zawodzie wyróżnia się geometrycznymi bryłami wpisanymi w zalesiony stok.</p></article>
+    </div>
+    <div class="history-compact" aria-label="Krótka historia Ustronia">
+      <article><strong>1305</strong><span>Najstarsza znana pisemna wzmianka o Ustroniu.</span></article>
+      <article><strong>1772</strong><span>Uruchomienie huty żelaza „Klemens”, ważnego etapu rozwoju miejscowości.</span></article>
+      <article><strong>Uzdrowisko</strong><span>Z czasem Ustroń rozwinął się jako miejscowość wypoczynkowa i uzdrowiskowa, korzystająca z górskiego położenia oraz lokalnych surowców leczniczych.</span></article>
+    </div>
+  </section>
+
+  <section class="spotlight" id="daleki-horyzont">
+    <div class="spotlight-inner">
+      <div class="spotlight-photo"><img src="assets/images/01-daleki-horyzont-gorny-slask.webp" alt="Szeroka panorama z Ustronia w kierunku dalekiego horyzontu" loading="lazy"></div>
+      <div class="spotlight-copy">
+        <div class="section-label">02 / DALEKI HORYZONT</div>
+        <h2>Od beskidzkich wzgórz aż po <span>Górny Śląsk.</span></h2>
+        <p>To jeden z tych kadrów, przy których warto zatrzymać wzrok na dłużej. Pierwszy plan wypełnia krajobraz Ustronia i okolic, a daleka linia horyzontu otwiera widok w stronę przemysłowej części regionu.</p>
+        <div class="note">Na odległym planie autor zdjęcia wskazuje okolice Tychów, Hałdę Skalny w Łaziskach Górnych oraz charakterystyczne wieże kompleksu .KTW I i .KTW II w Katowicach. To fotograficzna identyfikacja dalekich obiektów, a nie pomiar geodezyjny.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="beskidy">
+    <div class="section-label">03 / BESKIDZKIE GRZBIETY</div>
+    <h2>Równica. Czantoria. <em>Przestrzeń, która otacza miasto.</em></h2>
+    <p class="lead">Ustroń znajduje się pomiędzy masywem Równicy a Czantorią. To właśnie te górskie sylwetki porządkują panoramę miasta i sprawiają, że nawet szeroki, miejski widok pozostaje mocno związany z naturą. W kadrach z drona widać leśne stoki, doliny i charakterystyczne obiekty Zawodzia.</p>
+    <div class="landscape-grid">
+      <article class="landscape-tile"><img src="assets/images/16-beskidzkie-grzbiety-z-lotu-ptaka.webp" alt="Beskidzkie grzbiety i lasy nad Ustroniem" loading="lazy"><div class="tile-overlay"><small>BESKID ŚLĄSKI</small><h3>Linia gór na horyzoncie</h3></div></article>
+      <article class="landscape-tile"><img src="assets/images/03-piramidy-zawodzie.webp" alt="Piramidalne budynki uzdrowiskowej dzielnicy Zawodzie" loading="lazy"><div class="tile-overlay"><small>USTROŃ · ZAWODZIE</small><h3>Architektura wpisana w stok</h3></div></article>
+    </div>
+  </section>
+
+  <section class="landscape-band reveal" id="wisla">
+    <div class="landscape-inner">
+      <div class="section-label">04 / RZEKA, KTÓRA PROWADZI PRZEZ MIASTO</div>
+      <h2>Wisła. <em>Spokojny rytm doliny.</em></h2>
+      <p class="lead">W Ustroniu rzeka nie jest tylko linią na mapie. Towarzyszy miejskim panoramom, zielonym zakątkom i terenom rekreacyjnym. Z góry jej zakola i nadrzeczne drzewa układają się w naturalną trasę prowadzącą przez krajobraz.</p>
+      <div class="landscape-grid">
+        <article class="landscape-tile"><img src="assets/images/07-zakole-wisly-ustron.webp" alt="Zakole rzeki Wisły w Ustroniu z lotu ptaka" loading="lazy"><div class="tile-overlay"><small>WODA I ZIELEŃ</small><h3>Zakole Wisły</h3></div></article>
+        <article class="landscape-tile"><img src="assets/images/11-dolina-wisly-obiekty-sportowe.webp" alt="Dolina Wisły i tereny sportowe w Ustroniu" loading="lazy"><div class="tile-overlay"><small>AKTYWNE MIASTO</small><h3>Rekreacja nad rzeką</h3></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="manhattan">
+    <div class="section-label">05 / MIASTO I JEGO DZIELNICE</div>
+    <h2>Osiedle Manhattan <em>na tle Czantorii.</em></h2>
+    <p class="lead">Ustroń to nie tylko uzdrowiskowe pensjonaty i górskie szlaki. To także codzienna przestrzeń mieszkańców. W tym kadrze zabudowa osiedla Manhattan spotyka się z beskidzkim tłem, tworząc widok, w którym miejski rytm i górski krajobraz są równie ważne.</p>
+    <div class="landscape-grid">
+      <article class="landscape-tile" style="grid-column:1/-1; min-height:390px"><img src="assets/images/20-osiedle-manhattan-na-tle-czantorii.webp" alt="Osiedle Manhattan w Ustroniu na tle Czantorii" loading="lazy" style="min-height:390px"><div class="tile-overlay"><small>OSIEDLE MANHATTAN · USTROŃ</small><h3>Miejska panorama z górskim tłem</h3></div></article>
+    </div>
+  </section>
+
+  <section class="gallery-section" id="galeria">
+    <div class="gallery-inner">
+      <div class="gallery-head">
+        <div>
+          <div class="section-label">06 / GALERIA FOTOGRAFII</div>
+          <h2>Ustroń widziany <em>z innej perspektywy.</em></h2>
+          <p class="lead">Dwadzieścia kadrów z powietrza. Panoramy, górskie grzbiety, dolina Wisły, architektura i zmieniające się barwy beskidzkiego krajobrazu.</p>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Filtruj zdjęcia galerii">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Wszystkie · 20</button>
+        <button class="filter-btn" type="button" data-filter="panorama" aria-pressed="false">Panoramy</button>
+        <button class="filter-btn" type="button" data-filter="mountains" aria-pressed="false">Góry</button>
+        <button class="filter-btn" type="button" data-filter="river" aria-pressed="false">Wisła</button>
+        <button class="filter-btn" type="button" data-filter="architecture" aria-pressed="false">Osiedla i architektura</button>
+        <button class="filter-btn" type="button" data-filter="nature" aria-pressed="false">Przyroda</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+      <div class="count-line"><span id="galleryCount">20 fotografii</span><span>Kliknij zdjęcie, aby powiększyć</span></div>
+    </div>
+  </section>
+
+  <section class="map-section" id="mapa">
+    <div class="map-inner">
+      <div class="section-label">07 / ODKRYJ OKOLICĘ</div>
+      <h2>Ustroń na <em>mapie.</em></h2>
+      <p class="lead">Miasto położone w dolinie Wisły, w sercu Beskidu Śląskiego. Mapa pozwala zobaczyć położenie Ustronia i zaplanować własną wizytę w okolicy.</p>
+      <div class="map-layout">
+        <div class="map-copy">
+          <h3 style="font-family:var(--serif);font-size:27px;font-weight:500;margin:0 0 12px">Między Równicą a Czantorią</h3>
+          <p>Ustroń jest dobrym punktem wypadowym na beskidzkie szlaki, spacery nad Wisłą i poznawanie miejscowości położonych w dolinie.</p>
+          <p class="map-note">Mapa pokazuje orientacyjnie miasto Ustroń. Nie oznacza dokładnych miejsc wykonania poszczególnych fotografii.</p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ustro%C5%84%2C%20Polska" target="_blank" rel="noopener noreferrer" style="margin-top:16px">Otwórz Google Maps ↗</a>
+        </div>
+        <div class="map-frame">
+          <iframe title="Mapa Google — Ustroń, Polska" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Ustro%C5%84%2C%20Polska&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="o-projekcie">
+    <div class="section-label">08 / O PROJEKCIE</div>
+    <h2>Fotografia, która <em>zatrzymuje perspektywę.</em></h2>
+    <p class="lead">Ta galeria powstała z fascynacji Ustroniem i jego położeniem. Zdjęcia z drona pozwalają spojrzeć na znane miejsca z nowej wysokości — dostrzec układ doliny, rytm zabudowy, przebieg rzeki i góry, które od zawsze tworzą tło codziennego życia.</p>
+    <p class="lead" style="margin-top:17px">Od szerokich panoram po szczegóły osiedli i nadrzecznych terenów — każdy kadr pokazuje inny fragment miasta. To fotograficzna opowieść o miejscu, które warto zobaczyć nie tylko z poziomu ulicy.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">Ustroń z lotu ptaka</div>
+  <div class="footer-tag">Beskid Śląski · Fotografia dronowa · 20 kadrów</div>
+  <div class="footer-author">Twórcą tej strony jest Marcin Bagieński.</div>
+  <small>© <span id="year">2026</span> · Fotografie i opracowanie strony: Marcin Bagieński.</small>
+  <div class="source-links">Nazwy i informacje regionalne opracowano z wykorzystaniem materiałów: <a href="https://slaskie.travel/article/1017915/do-wod-i-zrodel-ustron-i-wisla" target="_blank" rel="noopener noreferrer">Śląskie Travel — Ustroń i Wisła</a> · <a href="https://beskidslaski.pl/ustron/" target="_blank" rel="noopener noreferrer">BeskidSlaski.pl — Ustroń</a> · <a href="https://ktw.com.pl/o-budynku/" target="_blank" rel="noopener noreferrer">.KTW — oficjalna strona</a> · <a href="https://www.laziska.pl/" target="_blank" rel="noopener noreferrer">Miasto Łaziska Górne</a>.</div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd fotografii">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Zamknij podgląd">×</button>
+  <button class="lightbox-prev" id="lightboxPrev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
+  <div class="lightbox-panel">
+    <img class="lightbox-image" id="lightboxImage" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-description" id="lightboxDescription"></div>
+  </div>
+  <button class="lightbox-next" id="lightboxNext" type="button" aria-label="Następne zdjęcie">›</button>
+</div>
+<button class="back-top" id="backTop" type="button" aria-label="Wróć na górę">↑</button>
+
+<script>
+const photos = [
+ {file:'01-daleki-horyzont-gorny-slask', title:'Daleki horyzont Górnego Śląska', category:'panorama', label:'PANORAMA', description:'Rozległy widok znad Ustronia. Autor zdjęcia wskazuje w oddali kierunek Tychów, Hałdę Skalny w Łaziskach Górnych oraz wieże kompleksu .KTW w Katowicach.'},
+ {file:'02-beskidzka-dolina-w-swietle', title:'Beskidzka dolina w pełnym świetle', category:'mountains', label:'GÓRY I DOLINY', description:'Słońce wydobywa z krajobrazu kolejne plany wzgórz, pól i lasów. Ustroń z perspektywy, która pokazuje, jak blisko miasta zaczyna się górski świat.'},
+ {file:'03-piramidy-zawodzie', title:'Piramidy Ustronia', category:'architecture', label:'ZAWODZIE', description:'Charakterystyczna zabudowa uzdrowiskowej dzielnicy Zawodzie wpisuje się w zielony stok Beskidu. Jedna z najbardziej rozpoznawalnych panoram Ustronia.'},
+ {file:'04-ustron-u-stop-beskidzkich-wzgorz', title:'Ustroń u stóp beskidzkich wzgórz', category:'mountains', label:'BESKID ŚLĄSKI', description:'Zabudowa miasta wyłania się spomiędzy drzew, a nad nią rozciąga się miękka linia beskidzkich grzbietów.'},
+ {file:'05-jesienne-barwy-zawodzia', title:'Jesienne barwy Ustronia', category:'nature', label:'JESIEŃ', description:'Złoto, rudości i głęboka zieleń otulają zabudowę miasta. Jesień z lotu ptaka pokazuje Ustroń z wyjątkowo malarskiej strony.'},
+ {file:'06-wisla-lesny-korytarz', title:'Wisła wśród jesiennych drzew', category:'river', label:'WISŁA', description:'Rzeka przecina zielony krajobraz, prowadząc wzrok przez dolinę i nadrzeczne zadrzewienia.'},
+ {file:'07-zakole-wisly-ustron', title:'Zakole Wisły w Ustroniu', category:'river', label:'WISŁA', description:'Widok na Wisłę i jej nadrzeczne otoczenie. Woda, drzewa i ścieżki tworzą naturalny rytm doliny.'},
+ {file:'08-panorama-ustronia-i-horyzont', title:'Panorama Ustronia i daleki horyzont', category:'panorama', label:'PANORAMA', description:'Szeroki kadr łączy miejską przestrzeń z rozległym krajobrazem. Z góry widać, jak miasto przenika się z zielenią i doliną.'},
+ {file:'09-zawodzie-piramidy-wsrod-zieleni', title:'Zawodzie wśród zieleni', category:'architecture', label:'ARCHITEKTURA', description:'Ustrońskie piramidy i zabudowa Zawodzia pokazane z lotu ptaka. Architektura uzdrowiskowej części miasta wyrasta tu niemal z leśnego zbocza.'},
+ {file:'10-piramidy-na-tle-jesiennego-beskidu', title:'Piramidy na tle jesiennego Beskidu', category:'mountains', label:'GÓRY I ARCHITEKTURA', description:'Charakterystyczne bryły hoteli i sanatoriów wkomponowane w zalesiony stok. Jesienne kolory podkreślają górski charakter Ustronia.'},
+ {file:'11-dolina-wisly-obiekty-sportowe', title:'Dolina Wisły i sportowa przestrzeń miasta', category:'river', label:'DOLINA WISŁY', description:'Z lotu ptaka widać zielone tereny rekreacyjne i obiekty sportowe wpisane w dolinę Wisły.'},
+ {file:'12-wisla-w-jesiennej-oprawie', title:'Wisła w jesiennej oprawie', category:'river', label:'WISŁA', description:'Nadrzeczne drzewa tworzą barwny pas wzdłuż wody. To spokojniejsza, bardziej naturalna odsłona Ustronia.'},
+ {file:'13-jesienny-kobierzec-beskidzkich-lasow', title:'Jesienny kobierzec beskidzkich lasów', category:'nature', label:'PRZYRODA', description:'Gęsta korona drzew zmienia się w paletę ciepłych barw. Z tej wysokości widać, jak dużo miejsca w krajobrazie Ustronia zajmuje przyroda.'},
+ {file:'14-zawodzie-na-stoku', title:'Zawodzie na górskim stoku', category:'architecture', label:'ZAWODZIE', description:'Piramidalna zabudowa Ustronia rozproszona wśród lasów. To kadr, w którym architektura i beskidzki krajobraz tworzą jedną kompozycję.'},
+ {file:'15-zachod-swiatlo-nad-ustroniem', title:'Światło nad doliną Ustronia', category:'panorama', label:'PANORAMA', description:'Ciepłe światło nisko nad horyzontem wydobywa z doliny kolejne warstwy zabudowy i beskidzkich wzgórz.'},
+ {file:'16-beskidzkie-grzbiety-z-lotu-ptaka', title:'Beskidzkie grzbiety z lotu ptaka', category:'mountains', label:'BESKID ŚLĄSKI', description:'Falujące linie gór, lasy i otwarte przestrzenie układają się w pejzaż, który otacza Ustroń z każdej strony.'},
+ {file:'17-dolina-i-ustronskie-piramidy', title:'Dolina i ustrońskie piramidy', category:'mountains', label:'DOLINA', description:'Panorama górskiej doliny z charakterystycznymi budynkami Zawodzia. Z tej perspektywy najlepiej widać skalę i położenie uzdrowiskowej zabudowy.'},
+ {file:'18-wisla-i-zielone-obrzeza-ustronia', title:'Wisła i zielone obrzeża miasta', category:'river', label:'WISŁA', description:'Rzeka prowadzi przez krajobraz, w którym miejskie zabudowania stopniowo ustępują miejsca zieleni i otwartym przestrzeniom.'},
+ {file:'19-ustron-panorama-miasta-i-gor', title:'Ustroń — miasto w beskidzkiej dolinie', category:'panorama', label:'PANORAMA', description:'Szeroka panorama pokazuje miejską zabudowę na tle górskiego krajobrazu. W jednym kadrze spotykają się codzienne życie i beskidzka przestrzeń.'},
+ {file:'20-osiedle-manhattan-na-tle-czantorii', title:'Osiedle Manhattan na tle Czantorii', category:'architecture', label:'OSIEDLE MANHATTAN', description:'Charakterystyczna zabudowa osiedla Manhattan w Ustroniu z beskidzkim grzbietem w tle. Miejski pejzaż i góry w jednym kadrze.'}
+];
+
+const gallery = document.getElementById('galleryGrid');
+const count = document.getElementById('galleryCount');
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxDescription = document.getElementById('lightboxDescription');
+let visiblePhotos = photos.slice();
+let currentIndex = 0;
+let lastFocused = null;
+
+function renderGallery(filter='all') {
+  visiblePhotos = filter === 'all' ? photos.slice() : photos.filter(photo => photo.category === filter);
+  gallery.innerHTML = visiblePhotos.map((photo, index) => `
+    <button class="gallery-card" type="button" data-index="${index}" aria-label="Powiększ zdjęcie: ${photo.title}">
+      <img src="assets/thumbs/${photo.file}.webp" alt="${photo.title}" loading="lazy" width="720" height="405">
+      <span class="gallery-card-copy"><small>${photo.label}</small><strong>${photo.title}</strong><span>${photo.description}</span></span>
+    </button>
+  `).join('');
+  count.textContent = `${visiblePhotos.length} ${visiblePhotos.length === 1 ? 'fotografia' : 'fotografie'}`;
+  gallery.querySelectorAll('.gallery-card').forEach(button => {
+    button.addEventListener('click', () => openLightbox(Number(button.dataset.index)));
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(item => {
+      item.classList.remove('active');
+      item.setAttribute('aria-pressed','false');
+    });
+    button.classList.add('active');
+    button.setAttribute('aria-pressed','true');
+    renderGallery(button.dataset.filter);
+  });
+});
+
+function showPhoto(index) {
+  if (!visiblePhotos.length) return;
+  currentIndex = (index + visiblePhotos.length) % visiblePhotos.length;
+  const photo = visiblePhotos[currentIndex];
+  lightboxImage.src = `assets/images/${photo.file}.webp`;
+  lightboxImage.alt = photo.title;
+  lightboxCaption.textContent = photo.title;
+  lightboxDescription.textContent = photo.description;
+}
+function openLightbox(index) {
+  lastFocused = document.activeElement;
+  showPhoto(index);
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('lightboxClose').focus();
+}
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+  lightboxImage.src = '';
+  if (lastFocused && lastFocused.focus) lastFocused.focus();
+}
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click', () => showPhoto(currentIndex - 1));
+document.getElementById('lightboxNext').addEventListener('click', () => showPhoto(currentIndex + 1));
+lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', event => {
+  if (!lightbox.classList.contains('open')) return;
+  if (event.key === 'Escape') closeLightbox();
+  if (event.key === 'ArrowLeft') showPhoto(currentIndex - 1);
+  if (event.key === 'ArrowRight') showPhoto(currentIndex + 1);
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 600), {passive:true});
+backTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('year').textContent = new Date().getFullYear();
+renderGallery();
+</script>
+</body>
+</html>
